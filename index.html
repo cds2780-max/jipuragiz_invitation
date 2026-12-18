@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173b32" />
+  <title>2026 지푸라기즈 연말 파티 in 신혼집</title>
+  <style>
+    :root {
+      --cream: #f6f1e7;
+      --paper: #fffdf7;
+      --ink: #26332c;
+      --muted: #7d8277;
+      --green: #173b32;
+      --green-2: #315c4b;
+      --red: #9d4246;
+      --red-dark: #77363a;
+      --gold: #c7a66b;
+      --line: #e9e1d3;
+      --shadow: 0 20px 55px rgba(53, 42, 26, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(199,166,107,.12), transparent 20rem),
+        radial-gradient(circle at 94% 48%, rgba(157,66,70,.07), transparent 22rem),
+        var(--cream);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      letter-spacing: -.025em;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(100% - 32px, 780px); margin: 0 auto; padding: 26px 0 52px; }
+    .topline {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 8px 16px; color: #777a6e; font-size: 10px; letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .topline span:last-child { letter-spacing: .12em; }
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate;
+      min-height: 540px; border-radius: 22px; padding: 56px 34px 42px;
+      background: var(--green); color: #fff9ed; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; pointer-events: none; z-index: -1;
+      border: 1px solid rgba(230, 210, 169, .19); border-radius: 50%;
+      width: 440px; height: 440px;
+    }
+    .hero::before { top: -280px; left: -185px; }
+    .hero::after { bottom: -325px; right: -180px; width: 520px; height: 520px; }
+    .hero-snow {
+      position: absolute; inset: 0; z-index: -1; opacity: .28;
+      background-image: radial-gradient(#f7e9cf 1px, transparent 1px), radial-gradient(#f7e9cf 1px, transparent 1px);
+      background-size: 48px 48px, 73px 73px; background-position: 0 0, 22px 29px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    .garland { width: 100%; max-width: 450px; height: 54px; margin: -24px auto 22px; display: block; opacity: .9; }
+    .eyebrow { color: #dfc99e; font-size: 10px; font-weight: 700; letter-spacing: .32em; }
+    .hero h1 {
+      margin: 20px 0 6px; font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(40px, 8vw, 65px); font-weight: 500; letter-spacing: -.055em; line-height: 1.06;
+    }
+    .hero h1 .korean { display: block; margin-top: 15px; font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; font-size: clamp(24px, 5.4vw, 38px); font-weight: 700; letter-spacing: -.07em; }
+    .hero .subtitle { margin: 16px 0 0; color: #e8ddc8; font-size: 14px; letter-spacing: .04em; }
+    .hero .rule { width: 38px; height: 1px; margin: 28px auto 20px; background: var(--gold); }
+    .hero .tagline { margin: 0; color: #f5ead8; font-family: Georgia, serif; font-size: 16px; font-style: italic; letter-spacing: .01em; }
+    .hero .date-note { display: inline-flex; gap: 9px; align-items: center; margin-top: 30px; padding: 10px 18px; border: 1px solid rgba(230,210,169,.48); border-radius: 99px; color: #fff0d2; background: rgba(255,255,255,.045); font-size: 12px; font-weight: 700; letter-spacing: .035em; }
+    .hero .date-note i { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+    .hero .scroll-link { display: inline-block; margin-top: 28px; color: #d9c9ab; font-size: 10px; letter-spacing: .22em; }
+    .hero .scroll-link::after { content: "↓"; display: block; margin-top: 4px; font-size: 16px; }
+    .intro {
+      position: relative; margin: 22px 0 60px; padding: 31px 28px 27px;
+      border: 1px solid #e9dfce; border-radius: 18px; background: rgba(255,253,247,.83); text-align: center;
+    }
+    .intro .tiny-star { color: var(--gold); font-size: 17px; }
+    .intro h2 { margin: 7px 0 8px; font-family: Georgia, serif; font-size: 23px; font-weight: 500; letter-spacing: -.04em; }
+    .intro p { margin: 0; color: #73776d; font-size: 13px; line-height: 1.9; }
+    .guest-line { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
+    .guest-line span { padding: 5px 12px; border: 1px solid #e6ddce; border-radius: 30px; color: #59645a; font-size: 11px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 4px 21px; }
+    .section-head .overline { display: block; color: var(--red); font-size: 9px; font-weight: 800; letter-spacing: .23em; }
+    .section-head h2 { margin: 4px 0 0; font-family: Georgia, serif; font-size: 31px; font-weight: 500; letter-spacing: -.05em; }
+    .section-head p { margin: 0 0 5px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .timeline { position: relative; margin: 0 0 62px 14px; padding-left: 30px; border-left: 1px solid #d9cbb4; }
+    .event { position: relative; margin: 0 0 14px; padding: 22px 22px 21px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: 0 7px 20px rgba(53,42,26,.035); }
+    .event:last-child { margin-bottom: 0; }
+    .event::before { content: ""; position: absolute; top: 28px; left: -37px; width: 12px; height: 12px; border: 3px solid var(--cream); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 1px #c8b99e; }
+    .event-top { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+    .num { color: var(--gold); font-family: Georgia, serif; font-size: 13px; letter-spacing: .06em; }
+    .event h3 { margin: 0; font-size: 17px; font-weight: 750; letter-spacing: -.045em; }
+    .event .desc { margin: 5px 0 0; color: #7b7d73; font-size: 12px; }
+    .subitems { margin: 12px 0 0; padding: 0; list-style: none; }
+    .subitems li { position: relative; margin-top: 7px; padding-left: 15px; color: #5f675e; font-size: 12px; }
+    .subitems li::before { content: "✳"; position: absolute; left: 0; top: 0; color: var(--gold); font-size: 9px; }
+    .food-event { border-color: #e6d7c4; background: #fffaf0; }
+    .menu-label { display: inline-block; margin: 11px 0 3px; color: var(--red); font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+    .menu-title { margin: 0; font-size: 13px; font-weight: 800; }
+    .menu-detail { margin: 3px 0 9px; color: #74766d; font-size: 11px; line-height: 1.8; }
+    .sleep-card {
+      position: relative; overflow: hidden; margin: 0 0 62px; padding: 31px 27px 28px;
+      border-radius: 19px; background: var(--red-dark); color: #fff7e9; box-shadow: var(--shadow);
+    }
+    .sleep-card::after { content: "✳"; position: absolute; right: 18px; top: 10px; color: rgba(239,216,178,.15); font-size: 116px; line-height: 1; transform: rotate(12deg); }
+    .sleep-card .overline { color: #e4c996; font-size: 9px; font-weight: 800; letter-spacing: .23em; }
+    .sleep-card h2 { position: relative; z-index: 1; margin: 5px 0 7px; font-family: Georgia, serif; font-size: 31px; font-weight: 500; letter-spacing: -.05em; }
+    .sleep-card .lead { position: relative; z-index: 1; margin: 0 0 19px; color: #f1dfd0; font-size: 12px; }
+    .sleep-steps { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .sleep-step { padding: 13px 14px; border: 1px solid rgba(255,238,212,.2); border-radius: 11px; background: rgba(255,255,255,.055); }
+    .sleep-step b { display: block; margin-bottom: 3px; color: #ebd2a3; font-size: 11px; }
+    .sleep-step span { display: block; color: #fff5e8; font-size: 11px; line-height: 1.65; }
+    .beds { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 14px; }
+    .bed { padding: 11px 5px; border-radius: 10px; background: #f3e5cc; color: #61383a; text-align: center; }
+    .bed strong { display: block; font-family: Georgia, serif; font-size: 18px; font-weight: 600; }
+    .bed small { font-size: 10px; }
+    .wink { position: relative; z-index: 1; margin: 14px 0 0; color: #f1dfd0; font-size: 11px; text-align: right; }
+    .movie-section { margin-bottom: 56px; }
+    .movies { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .movie {
+      position: relative; overflow: hidden; border: 1px solid #e9dfce;
+      border-radius: 16px; background: #fffdf7; box-shadow: 0 12px 28px rgba(53,42,26,.07);
+    }
+    .poster-art {
+      position: relative; display: flex; min-height: 272px; flex-direction: column;
+      justify-content: space-between; overflow: hidden; isolation: isolate; padding: 19px 18px 17px;
+      color: white; text-align: center;
+    }
+    .poster-art::before {
+      content: ""; position: absolute; inset: 10px; z-index: -1;
+      border: 1px solid rgba(255,255,255,.34); pointer-events: none;
+    }
+    .poster-art::after {
+      content: ""; position: absolute; inset: 0; z-index: -2; opacity: .38;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px);
+      pointer-events: none;
+    }
+    .poster-romcom {
+      background:
+        radial-gradient(ellipse at 50% 82%, rgba(255,244,226,.9) 0 1%, transparent 38%),
+        radial-gradient(circle at 14% 18%, rgba(255,255,255,.65) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 26%, rgba(255,255,255,.65) 0 2px, transparent 3px),
+        linear-gradient(145deg, #8d2545 0%, #c44f70 38%, #e8a9b5 100%);
+    }
+    .poster-romcom .ornament {
+      position: absolute; width: 76px; height: 76px; top: 52px; left: 50%;
+      border: 1px solid rgba(255,245,224,.65); border-radius: 50%;
+      transform: translateX(-50%); box-shadow: 0 0 0 10px rgba(255,255,255,.08), 0 0 28px rgba(255,230,210,.35);
+    }
+    .poster-romcom .ornament::before, .poster-romcom .ornament::after {
+      content: ""; position: absolute; left: 50%; top: -19px; width: 1px; height: 19px;
+      background: rgba(255,245,224,.75); transform: translateX(-50%);
+    }
+    .poster-romcom .ornament::after { top: 50%; left: 50%; width: 106px; height: 1px; transform: translate(-50%,-50%) rotate(45deg); }
+    .poster-holiday-top, .poster-horror-top {
+      position: relative; z-index: 1; display: flex; justify-content: space-between;
+      font-size: 8px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .poster-romcom .poster-title {
+      position: relative; z-index: 1; margin-top: auto; color: #fff8ed;
+      font-family: Georgia, serif; font-size: clamp(27px, 4vw, 39px); line-height: .9;
+      letter-spacing: -.065em; text-shadow: 0 3px 15px rgba(73,12,34,.3);
+    }
+    .poster-romcom .poster-subtitle {
+      position: relative; z-index: 1; margin: 9px 0 0; color: #fff0e9;
+      font-size: 8px; font-weight: 800; letter-spacing: .25em;
+    }
+    .poster-horror {
+      background:
+        radial-gradient(ellipse at 50% 70%, rgba(160,177,157,.27), transparent 42%),
+        radial-gradient(ellipse at 50% 110%, rgba(116,141,121,.32), transparent 52%),
+        linear-gradient(180deg, #101916 0%, #1d2925 48%, #080d0c 100%);
+    }
+    .poster-horror .mist {
+      position: absolute; z-index: -1; left: -20%; right: -20%; bottom: 20%; height: 35%;
+      background: radial-gradient(ellipse, rgba(185,199,178,.22), transparent 68%);
+      filter: blur(12px); transform: rotate(-8deg);
+    }
+    .poster-horror .unknown {
+      position: absolute; z-index: -1; left: 50%; top: 43%; width: 142px; height: 142px;
+      border: 1px solid rgba(196,211,187,.38); border-radius: 46% 54% 58% 42%;
+      transform: translate(-50%,-50%) rotate(32deg);
+      box-shadow: 0 0 0 12px rgba(196,211,187,.035), 0 0 0 28px rgba(196,211,187,.025), 0 0 42px rgba(187,214,180,.16);
+    }
+    .poster-horror .unknown::before, .poster-horror .unknown::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 205px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197,211,187,.4), transparent);
+      transform: translate(-50%,-50%) rotate(45deg);
+    }
+    .poster-horror .unknown::after { transform: translate(-50%,-50%) rotate(-45deg); }
+    .poster-horror .poster-title {
+      position: relative; z-index: 1; margin: auto 0 3px; color: #e8eee2;
+      font-family: Georgia, serif; font-size: 58px; font-weight: 500; letter-spacing: .08em;
+      text-shadow: 0 0 24px rgba(191,215,184,.32);
+    }
+    .poster-horror .poster-subtitle {
+      position: relative; z-index: 1; margin: 5px 0 0; color: #aebbad;
+      font-size: 8px; font-weight: 700; letter-spacing: .28em;
+    }
+    .movie-info { position: relative; padding: 17px 18px 18px; }
+    .movie-info::before {
+      content: ""; position: absolute; top: -6px; left: 0; right: 0; height: 12px;
+      background: radial-gradient(circle at 6px 6px, transparent 5px, #fffdf7 5.5px) 0 0 / 14px 12px repeat-x;
+    }
+    .movie .part { display: block; color: var(--red); font-size: 8px; font-weight: 900; letter-spacing: .2em; }
+    .movie h3 { margin: 5px 0 8px; color: #27352d; font-size: 17px; font-weight: 850; letter-spacing: -.06em; }
+    .movie .genre { display: inline-block; padding: 4px 8px; border-radius: 2px; background: #f5e8e4; color: #8c3e55; font-size: 8px; font-weight: 800; letter-spacing: .06em; }
+    .movie.second .part { color: #61735f; }
+    .movie.second .genre { background: #e8ece3; color: #4d5a4b; }
+    .movie .warning { margin: 11px 0 0; color: #76796f; font-size: 10px; line-height: 1.7; }
+    .quiz { margin-top: 11px; padding: 10px 11px; border-left: 2px solid #7a8a73; background: #f1f3ed; color: #3f4a3d; font-size: 10px; font-weight: 800; }
+    .ticket-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px dashed #ddd5c7; color: #969184; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+    .movie.second .ticket-bottom { border-color: #d5dbd0; }
+    .closing { position: relative; overflow: hidden; padding: 33px 22px 29px; border: 1px solid #e5d8c4; border-radius: 18px; background: #efe6d6; text-align: center; }
+    .closing .starline { color: var(--gold); letter-spacing: .6em; font-size: 12px; }
+    .closing h2 { margin: 9px 0 6px; color: var(--green); font-family: Georgia, serif; font-size: 26px; font-weight: 500; letter-spacing: -.045em; }
+    .closing p { margin: 0; color: #747568; font-size: 12px; }
+    .sign { margin-top: 18px; color: var(--red); font-family: Georgia, serif; font-size: 13px; font-style: italic; }
+    footer { padding: 23px 8px 0; color: #939184; text-align: center; font-size: 9px; letter-spacing: .16em; }
+    .little-holly { display: inline-flex; gap: 3px; align-items: center; margin: 0 5px; color: var(--red); font-size: 13px; }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 20px, 780px); padding-top: 15px; }
+      .topline { font-size: 8px; }
+      .hero { min-height: 500px; padding: 48px 20px 34px; border-radius: 17px; }
+      .intro { padding: 26px 18px 23px; margin-bottom: 49px; }
+      .section-head h2 { font-size: 27px; }
+      .section-head p { font-size: 9px; }
+      .timeline { margin-left: 9px; padding-left: 24px; }
+      .event { padding: 19px 16px; }
+      .event::before { left: -31px; }
+      .sleep-card { padding: 27px 18px 23px; }
+      .sleep-steps { grid-template-columns: 1fr; }
+      .movies { grid-template-columns: 1fr; }
+      .movie { min-height: 190px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero .scroll-link::after { animation: float 1.8s ease-in-out infinite; }
+      @keyframes float { 50% { transform: translateY(4px); } }
+    }
+    @media print {
+      body { background: white; }
+      .page { width: 100%; padding: 0; }
+      .hero, .sleep-card { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .event, .intro, .movie, .closing { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span>AN INVITATION FOR OUR LITTLE CREW</span><span>WINTER · 2026</span></div>
+
+    <header class="hero">
+      <div class="hero-snow"></div>
+      <svg class="garland" viewBox="0 0 450 54" fill="none" aria-hidden="true">
+        <path d="M8 8 C100 68 350 68 442 8" stroke="#c7a66b" stroke-width="1.2" opacity=".8"/>
+        <g fill="#d4b77f">
+          <circle cx="58" cy="30" r="3"/><circle cx="112" cy="47" r="3"/><circle cx="170" cy="55" r="3"/><circle cx="225" cy="57" r="3"/><circle cx="280" cy="55" r="3"/><circle cx="338" cy="47" r="3"/><circle cx="392" cy="30" r="3"/>
+        </g>
+        <g stroke="#e3d2b0" stroke-width="1.4" stroke-linecap="round">
+          <path d="M58 32v7m-3-4h6M170 57v6m-3-3h6M280 57v6m-3-3h6M392 32v7m-3-4h6"/>
+        </g>
+      </svg>
+      <div class="eyebrow">YOU ARE WARMLY INVITED</div>
+      <h1>JIPURAGIZ<span class="korean">2026 지푸라기즈<br>연말 파티</span></h1>
+      <p class="subtitle">in 초다의 신혼집</p>
+      <div class="rule"></div>
+      <p class="tagline">A little party, a lot of memories.</p>
+      <div class="date-note" aria-label="2026년 12월 18일 금요일 저녁 7시"><i></i> 2026.12.18. 금요일 · 저녁 7시 <i></i></div>
+      <a class="scroll-link" href="#invitation">OPEN THE INVITATION</a>
+    </header>
+
+    <section class="intro" id="invitation">
+      <div class="tiny-star">✳</div>
+      <h2>올해의 마지막 장면은, 우리끼리.</h2>
+      <p>반짝이는 조명과 맛있는 음식,<br>그리고 조금은 정신없을 우리들의 연말 밤에 초대합니다.</p>
+      <div class="guest-line" aria-label="초대받은 친구들">
+        <span>HOST · 초다</span><span>뫄</span><span>안신</span><span>왱자</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="schedule-title">
+      <div class="section-head">
+        <div><span class="overline">THE PLAN</span><h2 id="schedule-title">오늘의 식순</h2></div>
+        <p>먹고 · 웃고 · 놀고 · 자기</p>
+      </div>
+      <div class="timeline">
+        <article class="event">
+          <div class="event-top"><span class="num">01</span><h3>초다 신혼집 투어</h3></div>
+          <p class="desc">5초면 끝남. 놓치지 마세요.</p>
+        </article>
+        <article class="event">
+          <div class="event-top"><span class="num">02</span><h3>왱자 생일 축하</h3></div>
+          <ul class="subitems">
+            <li>선물 증정식 — 건담 프라모델</li>
+            <li>케이크 화점식 — 투썸 크초생</li>
+          </ul>
+        </article>
+        <article class="event food-event">
+          <div class="event-top"><span class="num">03</span><h3>걸스 식사 개시</h3></div>
+          <span class="menu-label">MAIN MENU 01</span>
+          <p class="menu-title">마라엽떡 + 토핑 파티</p>
+          <p class="menu-detail">우삼겹 · 유부 · 분모자 · 계란 추가</p>
+          <span class="menu-label">MAIN MENU 02</span>
+          <p class="menu-title">명랑 핫도그</p>
+          <p class="menu-detail">점보 · 의성마늘 통모짜 크런치 · 모짜맵구마</p>
+        </article>
+        <article class="event">
+          <div class="event-top"><span class="num">04</span><h3>추억의 상영회</h3></div>
+          <p class="desc">웨딩 앨범 & 지푸라기즈 축가 영상 시청</p>
+        </article>
+        <article class="event">
+          <div class="event-top"><span class="num">05</span><h3>랜덤 잠옷 파티</h3></div>
+          <p class="desc">오늘 밤의 드레스코드는 잠옷입니다.</p>
+          <ul class="subitems">
+            <li>각자 잠옷을 가져온 후, 랜덤 뽑기로 선물해주세요.</li>
+            <li>서로의 잠옷에 점수를 투표하고, 1등부터 원하는 잠자리를 선택!</li>
+          </ul>
+        </article>
+        <article class="event">
+          <div class="event-top"><span class="num">06</span><h3>심야 영화 1</h3></div>
+          <p class="desc">퀸카로 살아남는 법</p>
+          <ul class="subitems"><li>주제 : 로코 + 크리스마스</li></ul>
+        </article>
+        <article class="event">
+          <div class="event-top"><span class="num">07</span><h3>심야 영화 2</h3></div>
+          <p class="desc">호프</p>
+          <ul class="subitems">
+            <li>주제 : ??? · 크리쳐물</li>
+            <li>주의 — 속이 안 좋아질 수 있으니 식사를 마친 후 시청해주세요!</li>
+            <li>Q. 왱자는 오늘 몇 번째 호프일까요?</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sleep-card" aria-labelledby="sleep-title">
+      <span class="overline">SLEEPOVER RULES</span>
+      <h2 id="sleep-title">잠자리는 공정하게.</h2>
+      <p class="lead">잠옷 점수 1등부터 원하는 자리를 고를 수 있습니다.</p>
+      <div class="sleep-steps">
+        <div class="sleep-step"><b>STEP 01 · BRING</b><span>각자 잠옷을 하나씩 챙겨오기</span></div>
+        <div class="sleep-step"><b>STEP 02 · DRAW</b><span>랜덤 뽑기로 잠옷을 교환하기</span></div>
+        <div class="sleep-step"><b>STEP 03 · VOTE</b><span>서로의 잠옷에 점수 투표하기</span></div>
+        <div class="sleep-step"><b>STEP 04 · PICK</b><span>1등부터 원하는 잠자리 선택하기</span></div>
+      </div>
+      <div class="beds">
+        <div class="bed"><strong>2명</strong><small>침대</small></div>
+        <div class="bed"><strong>1명</strong><small>소파</small></div>
+        <div class="bed"><strong>1명</strong><small>바닥</small></div>
+      </div>
+      <p class="wink">※ 초다가 이불은 빌려드려요. 찡긋 ;)</p>
+    </section>
+
+    <section class="movie-section" aria-labelledby="movie-title">
+      <div class="section-head">
+        <div><span class="overline">LATE NIGHT CINEMA</span><h2 id="movie-title">심야 상영관</h2></div>
+        <p>간식은 넉넉히, 잠은 나중에</p>
+      </div>
+      <div class="movies">
+        <article class="movie">
+          <div class="poster-art poster-romcom" role="img" aria-label="핑크빛 크리스마스 장식과 반짝이는 조명으로 표현한 하이틴 로맨틱 코미디 포스터">
+            <span class="ornament" aria-hidden="true"></span>
+            <div class="poster-holiday-top"><span>HOLIDAY CLASSIC</span><span>NO. 01</span></div>
+            <div>
+              <div class="poster-title">퀸카로<br>살아남는 법</div>
+              <p class="poster-subtitle">A TEEN ROM-COM NIGHT</p>
+            </div>
+          </div>
+          <div class="movie-info">
+            <span class="part">SCREENING 01 · 1ST FEATURE</span>
+            <h3>퀸카로 살아남는 법</h3>
+            <span class="genre">ROM-COM · CHRISTMAS</span>
+            <p class="warning">핑크빛 하이틴 무드로 시작하는<br>우리들의 크리스마스 심야 상영회.</p>
+            <div class="ticket-bottom"><span>ADMIT ONE</span><span>JIPURAGIZ CINEMA</span></div>
+          </div>
+        </article>
+        <article class="movie second">
+          <div class="poster-art poster-horror" role="img" aria-label="안개 낀 어두운 공간과 정체를 알 수 없는 존재의 실루엣을 표현한 크리처 호러 포스터">
+            <span class="mist" aria-hidden="true"></span>
+            <span class="unknown" aria-hidden="true"></span>
+            <div class="poster-horror-top"><span>AFTER MIDNIGHT</span><span>NO. 02</span></div>
+            <div>
+              <div class="poster-title">HOPE</div>
+              <p class="poster-subtitle">SOMETHING IS OUT THERE</p>
+            </div>
+          </div>
+          <div class="movie-info">
+            <span class="part">SCREENING 02 · LATE FEATURE</span>
+            <h3>호프</h3>
+            <span class="genre">??? · CREATURE</span>
+            <p class="warning">속이 안 좋아질 수 있으니<br>식사를 마친 후 시청해주세요!</p>
+            <div class="quiz">Q. 왱자는 오늘 몇 번째 호프일까요?</div>
+            <div class="ticket-bottom"><span>VIEWER DISCRETION</span><span>LIGHTS OUT</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="starline">✳　✧　✳</div>
+      <h2>우리 집에서 만나요.</h2>
+      <p>따뜻하게 입고, 설레는 마음만 챙겨오세요.</p>
+      <div class="sign">with love, 초다 <span class="little-holly">✦</span></div>
+    </section>
+    <footer>JIPURAGIZ WINTER PARTY · 2026 <span class="little-holly">✳</span> MADE WITH LOVE</footer>
+  </main>
+</body>
+</html>
